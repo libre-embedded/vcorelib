@@ -2,7 +2,7 @@
     =====================================
     generator=datazen
     version=3.2.4
-    hash=1210fe2fe0d4f4c30b7a99928cc90c6b
+    hash=44e5748e76747c8035370ce087e1d807
     =====================================
 -->
 
@@ -31,7 +31,6 @@ This package is tested with the following Python minor versions:
 This package is tested on the following platforms:
 
 * `ubuntu-latest`
-* `macos-latest`
 * `windows-latest`
 
 # Introduction
