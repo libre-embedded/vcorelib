@@ -2,15 +2,12 @@
 A module implementing expression evaluation for targets.
 """
 
-# built-in
-from typing import Optional as _Optional
-
 # internal
 from vcorelib.target import Target as _Target
+from vcorelib.target.evaluation import Substitutions as _Substitutions
 from vcorelib.target.evaluation import (
     TargetEvaluatorInterface as _TargetEvaluatorInterface,
 )
-from vcorelib.target.evaluation import Substitutions as _Substitutions
 from vcorelib.target.evaluation import TargetInterface as _TargetInterface
 
 
@@ -25,7 +22,7 @@ class ExpressionTargetEvaluator(_TargetEvaluatorInterface):
 class ExpressionTarget(_TargetInterface[ExpressionTargetEvaluator]):
     """A class for evaluating expressions based on substitution data."""
 
-    def compile_match(self, target: _Target, data: str) -> _Optional[str]:
+    def compile_match(self, target: _Target, data: str) -> str | None:
         """
         If a target matches provided data, compile our expression and return
         the result.
@@ -40,7 +37,7 @@ class ExpressionTarget(_TargetInterface[ExpressionTargetEvaluator]):
         return result
 
     @classmethod
-    def parse(cls, data: str) -> _Optional[ExpressionTargetEvaluator]:
+    def parse(cls, data: str) -> ExpressionTargetEvaluator | None:
         """
         Obtain an expression target-evaluator from provided string data. If
         data doesn't contain any target-evaluation syntax, return None.

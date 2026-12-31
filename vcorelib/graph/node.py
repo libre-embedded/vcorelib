@@ -4,13 +4,12 @@ A module for working with graph nodes.
 
 # built-in
 from io import StringIO as _StringIO
+from typing import Self as _Self
 from typing import TextIO as _TextIO
-from typing import Type as _Type
 
 # internal
+from vcorelib.graph.abc import AbstractDiGraph as _AbstractDiGraph
 from vcorelib.graph.abc import AbstractDiGraphNode as _AbstractDiGraphNode
-from vcorelib.graph.abc import T as _T
-from vcorelib.graph.abc import V as _V
 from vcorelib.graph.edge import write_attributes as _write_attributes
 from vcorelib.graph.edge import write_node_id as _write_node_id
 
@@ -37,10 +36,10 @@ class DiGraphNode(_AbstractDiGraphNode):
     def add_child(
         self,
         label: str,
-        node: _T = None,
-        graph_kind: _Type[_V] = None,
+        node: _Self = None,
+        graph_kind: type[_AbstractDiGraph[_Self]] = None,
         **kwargs,
-    ) -> _T:
+    ) -> _Self:
         """
         Add an edge between this node (source) and the other node
         (destination).
@@ -56,10 +55,10 @@ class DiGraphNode(_AbstractDiGraphNode):
     def add_parent(
         self,
         label: str,
-        node: _T = None,
-        graph_kind: _Type[_V] = None,
+        node: _Self = None,
+        graph_kind: type[_AbstractDiGraph[_Self]] = None,
         **kwargs,
-    ) -> _T:
+    ) -> _Self:
         """
         Add an edge between this node (destination) and the other node
         (source).
@@ -75,10 +74,10 @@ class DiGraphNode(_AbstractDiGraphNode):
     def add_parallel(
         self,
         label: str,
-        node: _T = None,
-        graph_kind: _Type[_V] = None,
+        node: _Self = None,
+        graph_kind: type[_AbstractDiGraph[_Self]] = None,
         **kwargs,
-    ) -> _T:
+    ) -> _Self:
         """
         Add a parallel edge between two nodes. This instance is used as
         'node1'.

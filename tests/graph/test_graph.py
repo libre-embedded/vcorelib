@@ -36,7 +36,7 @@ def test_graph_edge_basic():
 def test_digraph_basic():
     """Test basic interactions with a directed graph."""
 
-    graph = DiGraph(
+    graph = DiGraph[DiGraphNode](
         "test",
         graph_attrs={"color": "bisque"},
         node_attrs={"shape": "record"},

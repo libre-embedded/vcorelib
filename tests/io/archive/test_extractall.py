@@ -39,9 +39,8 @@ def test_extractall():
         assert fail is None, fail
 
     # Verify we can extract to the working directory.
-    with TemporaryDirectory() as tmpdir:
-        with in_dir(tmpdir):
-            assert extractall(root.joinpath("sample.tar"))[0]
+    with TemporaryDirectory() as tmpdir, in_dir(tmpdir):
+        assert extractall(root.joinpath("sample.tar"))[0]
 
 
 def test_has_archive():

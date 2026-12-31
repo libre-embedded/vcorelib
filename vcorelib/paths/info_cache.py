@@ -2,15 +2,15 @@
 A module implementing a file-info cache.
 """
 
+from collections.abc import Callable as _Callable
+from collections.abc import Iterator as _Iterator
+
 # built-in
 from contextlib import ExitStack as _ExitStack
 from contextlib import contextmanager as _contextmanager
 import logging as _logging
 from pathlib import Path as _Path
-from typing import Callable as _Callable
-from typing import Iterator as _Iterator
 from typing import NamedTuple
-from typing import Optional as _Optional
 
 # internal
 from vcorelib.dict.cache import FileCache
@@ -25,8 +25,8 @@ from vcorelib.paths.info import FileChangeEvent, FileInfo
 class FileChanged(NamedTuple):
     """Data provided to a file-changed callback."""
 
-    new: _Optional[FileInfo]
-    old: _Optional[FileInfo]
+    new: FileInfo | None
+    old: FileInfo | None
     event: FileChangeEvent
 
 
@@ -48,12 +48,12 @@ FileChangedCallback = _Callable[[FileChanged], bool]
 
 # Adds 'FileInfo' and 'FileChangeEvent' from the .info module.
 __all__ = [
+    "FileChangeEvent",
     "FileChanged",
     "FileChangedCallback",
+    "FileInfo",
     "FileInfoManager",
     "file_info_cache",
-    "FileInfo",
-    "FileChangeEvent",
 ]
 
 
@@ -112,7 +112,7 @@ class FileInfoManager:
         # If we have initial files, poll them all.
         self.poll_existing()
 
-    def _handle_info(self, path: _Path, info: _Optional[FileInfo]) -> None:
+    def _handle_info(self, path: _Path, info: FileInfo | None) -> None:
         """Update our internal tracking."""
 
         if info is not None:
@@ -165,7 +165,7 @@ class FileInfoManager:
 
     def _poll_path(
         self, path: _Path
-    ) -> tuple[_Optional[FileChangeEvent], _Optional[FileInfo]]:
+    ) -> tuple[FileChangeEvent | None, FileInfo | None]:
         """Get information about a file-system path."""
 
         change = None
@@ -232,12 +232,14 @@ def file_info_cache(
     path = _normalize(cache_path)
     assert not path.is_dir(), f"'{path}' is a directory!"
 
-    with _ExitStack() as stack:
-        with file_info_manager(
+    with (
+        _ExitStack() as stack,
+        file_info_manager(
             stack.enter_context(FileCache(path).loaded()),
             poll_cb,
             logger=logger,
             level=level,
             check_contents=check_contents,
-        ) as manager:
-            yield manager
+        ) as manager,
+    ):
+        yield manager

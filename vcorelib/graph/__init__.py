@@ -11,6 +11,7 @@ from typing import TextIO as _TextIO
 # internal
 from vcorelib import DEFAULT_INDENT as _DEFAULT_INDENT
 from vcorelib.graph.abc import AbstractDiGraph as _AbstractDiGraph
+from vcorelib.graph.abc import AbstractDiGraphNode as _AbstractDiGraphNode
 from vcorelib.graph.edge import write_attributes as _write_attributes
 
 
@@ -25,7 +26,7 @@ def write_indent(
         stream.write(" " * indent)
 
 
-class DiGraph(_AbstractDiGraph):
+class DiGraph[T: _AbstractDiGraphNode](_AbstractDiGraph[T]):
     """A simple, directed-graph implementation."""
 
     def to_stream(self, stream: _TextIO, **kwargs) -> None:

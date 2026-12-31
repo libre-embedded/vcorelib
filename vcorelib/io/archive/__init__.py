@@ -9,7 +9,6 @@ from os import path as _path
 from pathlib import Path
 import shutil
 import tarfile
-from typing import Optional as _Optional
 import zipfile
 
 # internal
@@ -41,10 +40,8 @@ def safe_extract(
         dest = path.joinpath(member.name)
         if not is_within_directory(path, dest):  # pragma: no cover
             raise OSError(
-                (
-                    "Attempted path traversal in tar "
-                    f"file: '{dest}' not in '{path}'."
-                )
+                "Attempted path traversal in tar "
+                f"file: '{dest}' not in '{path}'."
             )
 
     # Perform the extraction.
@@ -95,7 +92,7 @@ def make_archive(
     ext_str: str = _DEFAULT_ARCHIVE_EXT,
     dst_dir: Path = None,
     **archive_kwargs,
-) -> tuple[_Optional[Path], int]:
+) -> tuple[Path | None, int]:
     """
     Create an archive from a source directory, named after that directory,
     and optionally moved to a destination other than the parent directory

@@ -19,8 +19,8 @@ jobs:
     strategy:
       matrix:
         python-version:
-          - "3.13"
           - "3.14"
+          - "3.15"
         system:
           - ubuntu-latest
           - macos-latest
@@ -44,7 +44,7 @@ jobs:
 
       - run: mk python-sa-types
 
-      - run: mk docs version=3.7.0
+      - run: mk docs version=3.7.1
         if: |
           matrix.python-version == '3.14'
           && matrix.system == 'ubuntu-latest'
@@ -76,7 +76,7 @@ jobs:
 
       - run: |
           mk python-release owner=libre-embedded \
-                            repo=vcorelib version=3.7.0
+                            repo=vcorelib version=3.7.1
         if: |
           matrix.python-version == '3.14'
           && matrix.system == 'ubuntu-latest'

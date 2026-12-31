@@ -4,8 +4,8 @@ A module implementing command-line option handling for logger initialization.
 
 # built-in
 import argparse
+from collections.abc import Iterable, Iterator
 import logging
-from typing import Iterable, Iterator
 
 # internal
 from vcorelib.platform import is_windows

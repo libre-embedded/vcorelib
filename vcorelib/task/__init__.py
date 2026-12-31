@@ -6,15 +6,14 @@ from __future__ import annotations
 
 # built-in
 import asyncio as _asyncio
+from collections.abc import Callable as _Callable
+from collections.abc import Coroutine as _Coroutine
+from collections.abc import Iterable as _Iterable
 from contextlib import ExitStack as _ExitStack
 from json import dumps as _dumps
 from logging import Logger, getLogger
 from os import linesep as _linesep
 from typing import Any as _Any
-from typing import Callable as _Callable
-from typing import Coroutine as _Coroutine
-from typing import Iterable as _Iterable
-from typing import Optional as _Optional
 
 # internal
 from vcorelib.dict import merge_dicts
@@ -35,8 +34,8 @@ class TaskFailed(Exception):
 class Task(LoggerMixin):  # pylint: disable=too-many-instance-attributes
     """A basic task interface definition."""
 
-    stages = ["run_enter", "run", "run_exit"]
-    default_requirements: set[str] = set()
+    stages = ["run_enter", "run", "run_exit"]  # noqa: RUF012
+    default_requirements: set[str] = set()  # noqa: RUF012
 
     def __init__(
         self,
@@ -54,7 +53,7 @@ class Task(LoggerMixin):  # pylint: disable=too-many-instance-attributes
         self.inbox: Inbox = {}
         self.outbox: Outbox = {}
         self.dependencies: list[TaskGenerator] = []
-        self._stack: _Optional[_ExitStack] = None
+        self._stack: _ExitStack | None = None
 
         # Dependency resolution state.
         self._resolved = False
@@ -64,7 +63,7 @@ class Task(LoggerMixin):  # pylint: disable=too-many-instance-attributes
         self._continue = True
         self._running: set[str] = set()
         self._to_signal: int = 0
-        self._sem: _Optional[_asyncio.Semaphore] = None
+        self._sem: _asyncio.Semaphore | None = None
 
         # Metrics.
         self.times_invoked: int = 0
@@ -185,7 +184,7 @@ class Task(LoggerMixin):  # pylint: disable=too-many-instance-attributes
         return wrapper
 
     def depend_on(
-        self, task: "Task", eloop: _asyncio.AbstractEventLoop = None, **kwargs
+        self, task: Task, eloop: _asyncio.AbstractEventLoop = None, **kwargs
     ) -> bool:
         """
         Register other tasks' output data to your input box. Return true
@@ -214,7 +213,7 @@ class Task(LoggerMixin):  # pylint: disable=too-many-instance-attributes
 
         return True
 
-    def depend_on_all(self, tasks: _Iterable["Task"], **kwargs) -> int:
+    def depend_on_all(self, tasks: _Iterable[Task], **kwargs) -> int:
         """
         Register multiple dependencies. Return the number of dependencies
         added.
@@ -237,7 +236,7 @@ class Task(LoggerMixin):  # pylint: disable=too-many-instance-attributes
         self,
         compiled: str,
         substitutions: Substitutions,
-        caller: "Task" = None,
+        caller: Task = None,
         indent: int = 4,
     ) -> TaskFailed:
         """Build an exception message for when this task fails."""
@@ -252,7 +251,7 @@ class Task(LoggerMixin):  # pylint: disable=too-many-instance-attributes
 
     def dispatch_init(
         self,
-        caller: "Task" = None,
+        caller: Task = None,
         substitutions: Substitutions = None,
         **kwargs,
     ) -> tuple[Substitutions, str]:
@@ -278,7 +277,7 @@ class Task(LoggerMixin):  # pylint: disable=too-many-instance-attributes
 
     async def dispatch(
         self,
-        caller: "Task" = None,
+        caller: Task = None,
         init_only: bool = False,
         substitutions: Substitutions = None,
         **kwargs,
@@ -326,14 +325,11 @@ class Task(LoggerMixin):  # pylint: disable=too-many-instance-attributes
             if init_only:
                 return
 
-            with self.timer.measure_ns() as token:
+            with self.timer.measure_ns() as token, _ExitStack() as stack:
                 # Execute this task and don't propagate to tasks if this task
                 # failed.
-                with _ExitStack() as stack:
-                    self._stack = stack
-                    result = await self.execute(
-                        self.inbox, self.outbox, **merged
-                    )
+                self._stack = stack
+                result = await self.execute(self.inbox, self.outbox, **merged)
             self.execute_time = self.timer.result(token)
 
             # Raise an exception if this task failed.

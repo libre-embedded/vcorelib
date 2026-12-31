@@ -3,10 +3,10 @@ A module containing abstract base-classes related to graphs.
 """
 
 # built-in
+import abc as _abc
 from collections import UserDict as _UserDict
-from typing import Iterator as _Iterator
-from typing import Type as _Type
-from typing import TypeVar as _TypeVar
+from collections.abc import Iterator as _Iterator
+from typing import Self as _Self
 
 # internal
 from vcorelib.graph.edge import AttributeMap as _AttributeMap
@@ -15,15 +15,16 @@ from vcorelib.graph.port import Port as _Port
 from vcorelib.graph.port import PortManager as _PortManager
 from vcorelib.io.abc import Serializable as _Serializable
 
-T = _TypeVar("T", bound="AbstractDiGraphNode")
-V = _TypeVar("V", bound="AbstractDiGraph")
 
-
-class AbstractDiGraphNode(_Serializable):
+class AbstractDiGraphNode(_Serializable, _abc.ABC):
     """A base interface for a directed-graph node."""
 
     def __init__(
-        self, graph: V = None, label: str = None, port: _Port = None, **attrs
+        self,
+        graph: AbstractDiGraph[_Self] = None,
+        label: str = None,
+        port: _Port = None,
+        **attrs,
     ) -> None:
         """Initialize this graph node."""
 
@@ -41,11 +42,13 @@ class AbstractDiGraphNode(_Serializable):
         """Allocate a port on this node."""
         return self.ports.allocate(label)
 
-    def graph(self, kind: _Type[V] = None) -> V:
+    def graph(
+        self, kind: type[AbstractDiGraph[_Self]] = None
+    ) -> AbstractDiGraph[_Self]:
         """Get the graph that this node belongs to."""
         del kind
         assert self._graph is not None, "Node hasn't joined a graph!"
-        return self._graph  # type: ignore
+        return self._graph
 
     @property
     def label(self) -> str:
@@ -53,7 +56,7 @@ class AbstractDiGraphNode(_Serializable):
         assert self._label is not None, "Node hasn't joined a graph!"
         return self._label
 
-    def join_graph(self, graph: V, label: str) -> None:
+    def join_graph(self, graph: AbstractDiGraph[_Self], label: str) -> None:
         """Attempt to join a graph."""
 
         # Verify the graph assignment.
@@ -66,10 +69,12 @@ class AbstractDiGraphNode(_Serializable):
             self._label is None or self._label == label
         ), f"Node already has label '{self._label}' (!= '{label}')!"
 
-        self._graph = graph  # type: ignore
+        self._graph = graph
         self._label = label
 
-    def outgoing(self, graph_kind: _Type[V] = None) -> _Iterator[T]:
+    def outgoing(
+        self, graph_kind: type[AbstractDiGraph[_Self]] = None
+    ) -> _Iterator[_Self]:
         """Iterate over nodes that we have outgoing edges to."""
 
         graph = self.graph(kind=graph_kind)
@@ -77,7 +82,9 @@ class AbstractDiGraphNode(_Serializable):
         for edge in graph.edges[self.label]:
             yield graph[edge.dst]
 
-    def incoming(self, graph_kind: _Type[V] = None) -> _Iterator[T]:
+    def incoming(
+        self, graph_kind: type[AbstractDiGraph[_Self]] = None
+    ) -> _Iterator[_Self]:
         """Iterate over nodes that have incoming edges."""
 
         graph = self.graph(kind=graph_kind)
@@ -88,17 +95,18 @@ class AbstractDiGraphNode(_Serializable):
                     yield graph[label]
                     break
 
-    def parallel(self) -> set[T]:
+    def parallel(self) -> set[_Self]:
         """Iterate over nodes that this instance shares parallel edges with."""
 
-        outgoing: set[T] = set(self.outgoing())
-        incoming: set[T] = set(self.incoming())
+        outgoing = set(self.outgoing())
+        incoming = set(self.incoming())
         return outgoing.intersection(incoming)
 
 
-class AbstractDiGraph(
-    _UserDict,  # type: ignore
+class AbstractDiGraph[T: AbstractDiGraphNode](
+    _UserDict[str, T],
     _Serializable,
+    _abc.ABC,
 ):
     """A simple, directed-graph interface."""
 

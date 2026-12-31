@@ -10,7 +10,7 @@ from asyncio.subprocess import Process as _Process
 from contextlib import suppress
 from logging import INFO as _INFO
 import signal as _signal
-from typing import NamedTuple, Optional
+from typing import NamedTuple
 
 # internal
 from vcorelib.asyncio.subprocess import (
@@ -24,8 +24,8 @@ class ProcessResult(NamedTuple):
     """A process result (after calling 'communicate')."""
 
     proc: _Process
-    stdout: Optional[bytes] = None
-    stderr: Optional[bytes] = None
+    stdout: bytes | None = None
+    stderr: bytes | None = None
 
 
 async def handle_process_cancel(

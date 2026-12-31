@@ -4,6 +4,11 @@ A module for working with asyncio.
 
 # built-in
 import asyncio as _asyncio
+from collections.abc import Awaitable as _Awaitable
+from collections.abc import Callable as _Callable
+from collections.abc import Coroutine as _Coroutine
+from collections.abc import Iterable as _Iterable
+from collections.abc import Iterator
 from contextlib import contextmanager
 from contextlib import suppress as _suppress
 from logging import getLogger as _getLogger
@@ -11,18 +16,10 @@ import signal as _signal
 import time as _time
 from types import FrameType as _FrameType
 from typing import Any as _Any
-from typing import Awaitable as _Awaitable
-from typing import Callable as _Callable
-from typing import Coroutine as _Coroutine
-from typing import Iterable as _Iterable
-from typing import Iterator
-from typing import Optional as _Optional
-from typing import TypeVar as _TypeVar
 
 # internal
 from vcorelib.logging import LoggerType as _LoggerType
 
-T = _TypeVar("T")
 LOG = _getLogger(__name__)
 
 
@@ -45,7 +42,7 @@ def log_task_exception(
                 logger.exception("Task raised exception:", exc_info=exc)
 
 
-def log_exceptions(
+def log_exceptions[T](
     tasks: _Iterable[_asyncio.Task[T]], logger: _LoggerType = None
 ) -> list[_asyncio.Task[T]]:
     """Log task exception and return the list of tasks that aren't complete."""
@@ -97,11 +94,11 @@ def shutdown_loop(
                 log_task_exception(task, logger=logger)
 
 
-def run_handle_interrupt(
+def run_handle_interrupt[T](
     to_run: _Awaitable[T],
     eloop: _asyncio.AbstractEventLoop = None,
     enable_uvloop: bool = True,
-) -> _Optional[T]:
+) -> T | None:
     """
     Run a task in an event loop and gracefully handle keyboard interrupts.
 
@@ -118,7 +115,7 @@ def run_handle_interrupt(
     return result
 
 
-SignalHandler = _Callable[[int, _Optional[_FrameType]], None]
+SignalHandler = _Callable[[int, _FrameType | None], None]
 
 
 def event_setter(
@@ -131,7 +128,7 @@ def event_setter(
     if logger is None:
         logger = LOG
 
-    def setter(sig: int, _: _Optional[_FrameType]) -> None:
+    def setter(sig: int, _: _FrameType | None) -> None:
         """Set the signal."""
 
         rep = f"{sig} ({_signal.Signals(sig).name})"
@@ -156,13 +153,13 @@ def all_stop_signals() -> set[int]:
     }
 
 
-def run_handle_stop(
+def run_handle_stop[T](
     stop_sig: _asyncio.Event,
     task: _Coroutine[None, None, T],
     eloop: _asyncio.AbstractEventLoop = None,
     signals: _Iterable[int] = None,
     enable_uvloop: bool = True,
-) -> _Optional[T]:
+) -> T | None:
     """
     Publish the stop signal on keyboard interrupt and wait for the task to
     complete.

@@ -3,15 +3,12 @@ Common type definitions for data encoding and decoding interfaces.
 """
 
 # built-in
+from collections.abc import Callable as _Callable
+from collections.abc import Iterator as _Iterator
 from enum import Enum
 from io import StringIO
 from pathlib import Path
-from typing import Callable as _Callable
-from typing import Iterator as _Iterator
-from typing import NamedTuple
-from typing import Optional as _Optional
-from typing import TextIO
-from typing import Union as _Union
+from typing import NamedTuple, TextIO
 
 # third-party
 from ruamel.yaml import YAML
@@ -26,10 +23,8 @@ DEFAULT_ARCHIVE_EXT = "tar.gz"
 DEFAULT_DATA_EXT = "json"
 
 # A simple type system for JSON.
-JsonPrimitive = _Union[str, int, float, bool, None]
-JsonValue = _Union[
-    JsonPrimitive, dict[str, JsonPrimitive], list[JsonPrimitive]
-]
+JsonPrimitive = str | int | float | bool | None
+JsonValue = JsonPrimitive | dict[str, JsonPrimitive] | list[JsonPrimitive]
 JsonArray = list[JsonValue]
 JsonObject = dict[str, JsonValue]
 
@@ -37,28 +32,28 @@ JsonObject = dict[str, JsonValue]
 class FileExtension(Enum):
     """A mapping of expected encoding type to file extensions."""
 
-    UNKNOWN = ["unknown"]
+    UNKNOWN = ("unknown",)
     # Data formats.
-    JSON = [DEFAULT_DATA_EXT]
-    YAML = ["yaml", "yml", "eyaml"]
-    INI = ["ini", "cfg"]
-    TOML = ["toml"]
+    JSON = (DEFAULT_DATA_EXT,)
+    YAML = ("yaml", "yml", "eyaml")
+    INI = ("ini", "cfg")
+    TOML = ("toml",)
     # Archive formats.
-    ZIP = ["zip"]
-    TAR = [
+    ZIP = ("zip",)
+    TAR = (
         DEFAULT_ARCHIVE_EXT,
         "tgz",
         "tar",
         "tar.bz2",
         "tar.lzma",
         "tar.xz",
-    ]
+    )
     # Template formats.
-    JINJA = ["j2", "jinja", "j2_template", "j2_macro"]
+    JINJA = ("j2", "jinja", "j2_template", "j2_macro")
 
     def __str__(self) -> str:
         """Get this extension as a string."""
-        return self.value[0]
+        return self.value[0]  # type: ignore
 
     def is_template(self) -> bool:
         """Determine if this extension is a kind of template."""
@@ -69,7 +64,7 @@ class FileExtension(Enum):
         return self in {FileExtension.ZIP, FileExtension.TAR}
 
     @staticmethod
-    def has_archive(path: _Pathlike) -> _Optional[Path]:
+    def has_archive(path: _Pathlike) -> Path | None:
         """Determine if a path has an associated archive file."""
 
         path = normalize(path)
@@ -91,7 +86,7 @@ class FileExtension(Enum):
         }
 
     @staticmethod
-    def from_ext(ext_str: str) -> _Optional["FileExtension"]:
+    def from_ext(ext_str: str) -> FileExtension | None:
         """Given a file extension, determine what kind of file it is."""
 
         result = FileExtension.UNKNOWN
@@ -102,9 +97,7 @@ class FileExtension(Enum):
         return None if result is FileExtension.UNKNOWN else result
 
     @staticmethod
-    def from_path(
-        path: _Pathlike, maxsplit: int = 1
-    ) -> _Optional["FileExtension"]:
+    def from_path(path: _Pathlike, maxsplit: int = 1) -> FileExtension | None:
         """Get a known file extension for a path, if it exists."""
         return FileExtension.from_ext(get_file_ext(path, maxsplit=maxsplit))
 
@@ -172,8 +165,8 @@ class LoadResult(NamedTuple):
         assert self.success, f"Couldn't load '{path}'!"
 
     def merge(
-        self, other: "LoadResult", is_left: bool = False, **kwargs
-    ) -> "LoadResult":
+        self, other: LoadResult, is_left: bool = False, **kwargs
+    ) -> LoadResult:
         """Merge two load results."""
 
         # Add the time fields up if they're both positive.
@@ -192,7 +185,7 @@ class LoadResult(NamedTuple):
 
 
 EncodeResult = tuple[bool, int]
-DataStream = _Union[TextIO, StringIO]
+DataStream = TextIO | StringIO
 StreamProcessor = _Callable[[DataStream], DataStream]
 DataDecoder = _Callable[[DataStream, LoggerType], LoadResult]
 DataEncoder = _Callable[[JsonObject, DataStream, LoggerType], int]

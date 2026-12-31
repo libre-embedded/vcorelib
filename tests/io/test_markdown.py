@@ -25,7 +25,7 @@ def test_markdown_mixin_basic():
     class Subclass(MarkdownMixin, SchemaMixin):
         """Declare a sub-class."""
 
-        data: JsonObject = {"a": "test", "b": {}}
+        data: JsonObject = {"a": "test", "b": {}}  # noqa: RUF012
 
     new_inst = Subclass(schemas)
     new_inst.set_markdown(config=Subclass.data)

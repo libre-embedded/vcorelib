@@ -7,7 +7,6 @@ from __future__ import annotations
 # built-in
 import re
 from typing import NamedTuple
-from typing import Optional as _Optional
 
 # internal
 from vcorelib.target.evaluation import (
@@ -17,11 +16,11 @@ from vcorelib.target.evaluation import (
 )
 
 __all__ = [
-    "Substitutions",
-    "TargetMatch",
     "LITERAL_MATCH",
     "NO_MATCH",
+    "Substitutions",
     "Target",
+    "TargetMatch",
 ]
 
 
@@ -33,7 +32,7 @@ class TargetMatch(NamedTuple):
     """
 
     matched: bool
-    substitutions: _Optional[Substitutions] = None
+    substitutions: Substitutions | None = None
 
     def get(self, data: str) -> str:
         """Get data for keys that matched the target."""
@@ -59,7 +58,7 @@ class Target(TargetInterface[DynamicTargetEvaluator]):
     valid = "[a-zA-Z0-9-_.]+"
 
     @classmethod
-    def parse(cls, data: str) -> _Optional[DynamicTargetEvaluator]:
+    def parse(cls, data: str) -> DynamicTargetEvaluator | None:
         """
         Obtain a compiled target evaluator if data is a dynamic target, else
         None.

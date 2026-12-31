@@ -2,11 +2,11 @@
     =====================================
     generator=datazen
     version=3.2.4
-    hash=0897133c115f66f4ce69d500daf49b31
+    hash=7c498f7f9cd19936c65d616ec86351b1
     =====================================
 -->
 
-# vcorelib ([3.7.0](https://pypi.org/project/vcorelib/))
+# vcorelib ([3.7.1](https://pypi.org/project/vcorelib/))
 
 [![python](https://img.shields.io/pypi/pyversions/vcorelib.svg)](https://pypi.org/project/vcorelib/)
 ![Build Status](https://github.com/libre-embedded/vcorelib/workflows/Python%20Package/badge.svg)
@@ -24,8 +24,8 @@ Consider [sponsoring development](https://github.com/sponsors/libre-embedded).
 
 This package is tested with the following Python minor versions:
 
-* [`python3.13`](https://docs.python.org/3.13/)
 * [`python3.14`](https://docs.python.org/3.14/)
+* [`python3.15`](https://docs.python.org/3.15/)
 
 ## Platform Support
 

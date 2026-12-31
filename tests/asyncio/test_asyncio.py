@@ -4,6 +4,7 @@ Test the 'asyncio' module.
 
 # built-in
 import asyncio
+from collections.abc import Callable
 from contextlib import suppress
 from multiprocessing import Process
 from os import kill
@@ -12,7 +13,6 @@ import signal
 import subprocess
 import sys
 import time
-from typing import Callable
 
 # third-party
 from pytest import mark, raises
@@ -94,28 +94,30 @@ def handle_interrupt_subprocess_test(idx: int) -> bool:
     script = Path(__file__).with_name("interrupt_tester.py")
 
     # Ensure that the test script can import this package.
-    with linked_to(
-        script.with_name(PKG_NAME),
-        "..",
-        "..",
-        PKG_NAME,
-        target_is_directory=True,
-    ):
-        with subprocess.Popen(
+    with (
+        linked_to(
+            script.with_name(PKG_NAME),
+            "..",
+            "..",
+            PKG_NAME,
+            target_is_directory=True,
+        ),
+        subprocess.Popen(
             [sys.executable, "-m", "coverage", "run", "-a", str(script)],
             start_new_session=True,
-        ) as proc:
-            time.sleep(0.25 * idx)
+        ) as proc,
+    ):
+        time.sleep(0.25 * idx)
 
-            # Send a platform-specific signal.
+        # Send a platform-specific signal.
 
-            kill(proc.pid, getattr(signal, "CTRL_C_EVENT", signal.SIGINT))
+        kill(proc.pid, getattr(signal, "CTRL_C_EVENT", signal.SIGINT))
 
-            # This will raise an exception if reached.
-            with suppress(subprocess.TimeoutExpired):
-                proc.wait(timeout=1.0)
+        # This will raise an exception if reached.
+        with suppress(subprocess.TimeoutExpired):
+            proc.wait(timeout=1.0)
 
-            result = proc.returncode == 0
+        result = proc.returncode == 0
 
     return result
 

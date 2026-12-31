@@ -9,12 +9,8 @@ from abc import abstractmethod as _abstractmethod
 
 # built-in
 import re
-from typing import Generic as _Generic
-from typing import Optional as _Optional
-from typing import TypeVar as _TypeVar
 
 Substitutions = dict[str, str | int]
-T = _TypeVar("T", bound="TargetEvaluatorInterface")
 
 
 class TargetEvaluatorInterface(_ABC):
@@ -50,7 +46,7 @@ class TargetEvaluatorInterface(_ABC):
         return result + self.original[orig_idx:]
 
 
-class TargetInterface(_ABC, _Generic[T]):
+class TargetInterface[T: TargetEvaluatorInterface](_ABC):
     """A generic interface for target implementations."""
 
     dynamic_start = "{"
@@ -106,7 +102,7 @@ class TargetInterface(_ABC, _Generic[T]):
 
     @classmethod
     @_abstractmethod
-    def parse(cls, data: str) -> _Optional[T]:
+    def parse(cls, data: str) -> T | None:
         """
         Obtain an expression target-evaluator from provided string data. If
         data doesn't contain any target-evaluation syntax, return None.

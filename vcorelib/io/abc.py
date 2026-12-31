@@ -38,7 +38,7 @@ class Serializable(_abc.ABC):
             stream.flush()
 
 
-class FileEntity(Serializable):
+class FileEntity(Serializable, _abc.ABC):
     """A class for working with objects that are backed by a disk location."""
 
     def __hash__(self) -> int:

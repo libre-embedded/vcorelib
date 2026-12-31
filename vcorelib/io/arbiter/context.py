@@ -2,11 +2,12 @@
 A module implementing various context-manager interfaces for the data arbiter.
 """
 
+from collections.abc import AsyncIterator as _AsyncIterator
+from collections.abc import Iterator as _Iterator
+
 # built-in
 from contextlib import asynccontextmanager as _asynccontextmanager
 from contextlib import contextmanager as _contextmanager
-from typing import AsyncIterator as _AsyncIterator
-from typing import Iterator as _Iterator
 
 # internal
 from vcorelib.dict import GenericStrDict as _GenericStrDict

@@ -2,9 +2,10 @@
 A module implementing a logger interface that uses lists.
 """
 
+from collections.abc import Iterator
+
 # built-in
 import logging
-from typing import Iterator
 
 # third-party
 from vcorelib.logging.args import DEFAULT_TIME_FORMAT
@@ -63,7 +64,7 @@ class ListLogger(logging.Handler):
         self.log_messages.append(record)
 
     @staticmethod
-    def create(fmt: str = DEFAULT_TIME_FORMAT) -> "ListLogger":
+    def create(fmt: str = DEFAULT_TIME_FORMAT) -> ListLogger:
         """Create an instance of this handler."""
 
         logger = ListLogger()

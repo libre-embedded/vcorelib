@@ -10,7 +10,7 @@ from vcorelib.graph.node import DiGraphNode
 def test_graph_node_edges():
     """Test the edge-adding methods of the di-graph node."""
 
-    graph = DiGraph("test")
+    graph = DiGraph[DiGraphNode]("test")
     node_a = graph.add_vertex("a", DiGraphNode())
     graph.add_vertex("b", DiGraphNode())
     node_a.add_child("b")

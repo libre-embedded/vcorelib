@@ -4,8 +4,8 @@ A module for working with application-specific argument parsers.
 
 # built-in
 from argparse import ArgumentParser, Namespace
-from typing import Callable as _Callable
-from typing import Sequence as _Sequence
+from collections.abc import Callable as _Callable
+from collections.abc import Sequence as _Sequence
 
 CommandFunction = _Callable[[Namespace], int]
 CommandRegister = _Callable[[ArgumentParser], CommandFunction]

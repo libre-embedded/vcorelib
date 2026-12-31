@@ -2,10 +2,10 @@
 A module implementing a simple namespace mixin class.
 """
 
+from collections.abc import Iterator as _Iterator
+
 # built-in
 from contextlib import contextmanager as _contextmanager
-from typing import Iterator as _Iterator
-from typing import Optional as _Optional
 
 # internal
 from vcorelib.namespace.base import DEFAULT_DELIM, Namespace
@@ -65,7 +65,7 @@ class NamespaceMixin:
 
     def namespace_suggest(
         self, data: str, delta: bool = True, namespace: Namespace = None
-    ) -> _Optional[str]:
+    ) -> str | None:
         """Find the shortest name suggestion."""
 
         return self._normalize_namespace(namespace=namespace).suggest(

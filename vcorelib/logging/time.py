@@ -2,10 +2,11 @@
 A module with interfaces for time and logging integration.
 """
 
+from collections.abc import Iterator as _Iterator
+
 # built-in
 from contextlib import contextmanager
 from logging import INFO as _INFO
-from typing import Iterator as _Iterator
 
 # internal
 from vcorelib.math.time import TIMER, LoggerType

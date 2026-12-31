@@ -91,7 +91,7 @@ class StrToBool(NamedTuple):
         return bool(StrToBool.parse(data))
 
     @staticmethod
-    def parse(data: str) -> "StrToBool":
+    def parse(data: str) -> StrToBool:
         """Parse a string to boolean."""
 
         data = data.lower()

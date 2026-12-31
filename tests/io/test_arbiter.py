@@ -23,7 +23,7 @@ from vcorelib.paths.context import tempfile
 def verify_can_encode(data: Any, ext: FileExtension) -> None:
     """Test that we can encode data in multiple formats."""
 
-    for ext_str in set([str(ext), "json", "yaml", "ini", "toml"]):
+    for ext_str in sorted({str(ext), "json", "yaml", "ini", "toml"}):
         with tempfile(suffix=f".{ext_str}") as tfile:
             ARBITER.encode(tfile, data)
 

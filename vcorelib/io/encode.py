@@ -54,12 +54,11 @@ def encode_yaml(
 ) -> int:
     """Write config data as YAML to the output stream."""
 
-    with _TIMER.measure_ns() as token:
-        with YAML(output=ostream) as yaml:
-            yaml.indent(sequence=sequence, offset=offset, mapping=mapping)
-            if document_start:
-                ostream.write("---" + linesep)
-            yaml.dump(configs, **kwargs)
+    with _TIMER.measure_ns() as token, YAML(output=ostream) as yaml:
+        yaml.indent(sequence=sequence, offset=offset, mapping=mapping)
+        if document_start:
+            ostream.write("---" + linesep)
+        yaml.dump(configs, **kwargs)
     return _TIMER.result(token)
 
 

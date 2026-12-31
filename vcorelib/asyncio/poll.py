@@ -4,9 +4,9 @@ A module implementing a simple task-polling interface.
 
 # built-in
 import asyncio
+from collections.abc import Awaitable, Callable
 from contextlib import suppress
 from inspect import iscoroutinefunction
-from typing import Awaitable, Callable
 
 
 async def repeat_until(

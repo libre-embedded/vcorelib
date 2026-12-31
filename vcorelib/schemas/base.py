@@ -5,10 +5,10 @@ A module defining interfaces for schema enforcement.
 # built-in
 import abc as _abc
 from collections import UserDict
+from collections.abc import Iterator as _Iterator
+from collections.abc import MutableMapping as _MutableMapping
 from typing import Any as _Any
-from typing import Iterator as _Iterator
-from typing import MutableMapping as _MutableMapping
-from typing import TypeVar as _TypeVar
+from typing import Self as _Self
 
 # internal
 from vcorelib.io import ARBITER as _ARBITER
@@ -18,8 +18,6 @@ from vcorelib.paths import get_file_name as _get_file_name
 from vcorelib.paths import normalize as _normalize
 from vcorelib.paths import resource as _resource
 
-T = _TypeVar("T", bound="Schema")
-
 
 class SchemaValidationError(Exception):
     """An exception type for schema errors."""
@@ -28,7 +26,7 @@ class SchemaValidationError(Exception):
 class Schema(_abc.ABC):
     """A base class for schema enforcement."""
 
-    def __init__(self, data: _JsonObject, **_) -> None:
+    def __init__(self: _Self, data: _JsonObject, **_) -> None:
         """Initialize this schema."""
         self.data = data
 
@@ -38,8 +36,8 @@ class Schema(_abc.ABC):
 
     @classmethod
     def from_path(
-        cls: type[T], path: _Pathlike, includes_key: str = None, **kwargs
-    ) -> T:
+        cls: type[_Self], path: _Pathlike, includes_key: str = None, **kwargs
+    ) -> _Self:
         """Load a schema from a data file on disk."""
         return cls(
             _ARBITER.decode(
@@ -47,9 +45,6 @@ class Schema(_abc.ABC):
             ).data,
             **kwargs,
         )
-
-
-V = _TypeVar("V", bound="SchemaMap")
 
 
 class SchemaMap(
@@ -60,16 +55,16 @@ class SchemaMap(
 
     @classmethod
     @_abc.abstractmethod
-    def kind(cls: type[V]) -> type[Schema]:
+    def kind(cls: type[_Self]) -> type[Schema]:
         """Implement this to determine the concrete schema type."""
 
-    def __init__(self) -> None:
+    def __init__(self: _Self) -> None:
         """Initialize this schema map."""
         super().__init__(self)
 
     def load_file(
         self, path: _Pathlike, includes_key: str = None, **kwargs
-    ) -> tuple[str, T]:
+    ) -> tuple[str, Schema]:
         """Load a schema file into the map."""
 
         path = _normalize(path)
@@ -100,6 +95,7 @@ class SchemaMap(
     ) -> _Iterator[tuple[str, Schema]]:
         """Load schemas from package data."""
 
+        print(path)
         path = _resource(path, package=package, package_subdir=package_subdir)
         assert (
             path is not None and path.is_dir()
@@ -111,11 +107,11 @@ class SchemaMap(
 
     @classmethod
     def from_package(
-        cls: type[V],
+        cls: type[_Self],
         package: str,
         includes_key: str = None,
         **kwargs,
-    ) -> V:
+    ) -> _Self:
         """Create a new JSON-schema map from package data."""
 
         result = cls()

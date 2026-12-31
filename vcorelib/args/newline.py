@@ -25,7 +25,7 @@ class LineEnding(str, Enum):
         return result
 
     @staticmethod
-    def from_arg(opt: str) -> "LineEnding":
+    def from_arg(opt: str) -> LineEnding:
         """Convert a string option to an instance of this enum."""
         opt = opt.lower()
         if opt == "unix":

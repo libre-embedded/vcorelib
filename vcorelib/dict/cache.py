@@ -4,12 +4,12 @@ A module implementing a JSON-file database.
 
 # built-in
 from abc import ABC, abstractmethod
+from collections.abc import AsyncIterator as _AsyncIterator
+from collections.abc import Iterator as _Iterator
 from contextlib import AsyncExitStack as _AsyncExitStack
 from contextlib import ExitStack as _ExitStack
 from contextlib import asynccontextmanager as _asynccontextmanager
 from contextlib import contextmanager as _contextmanager
-from typing import AsyncIterator as _AsyncIterator
-from typing import Iterator as _Iterator
 
 # internal
 from vcorelib.io import ARBITER as _ARBITER

@@ -2,11 +2,7 @@
 A module implementing a simple bytes FIFO interface.
 """
 
-# built-in
-from typing import Optional as _Optional
-from typing import Union as _Union
-
-BinaryMessage = _Union[bytes, bytearray, memoryview]
+BinaryMessage = bytes | bytearray | memoryview
 
 
 class ByteFifo:
@@ -24,7 +20,7 @@ class ByteFifo:
         self.data += data
         self.size = len(self.data)
 
-    def pop(self, size: int) -> _Optional[bytearray]:
+    def pop(self, size: int) -> bytearray | None:
         """Attempt to read some number of bytes from the front."""
 
         result = None

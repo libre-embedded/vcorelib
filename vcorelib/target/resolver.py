@@ -3,11 +3,10 @@ Implements management of target objects.
 """
 
 # built-in
+from collections.abc import Iterable as _Iterable
+from collections.abc import Iterator as _Iterator
 from typing import Any as _Any
-from typing import Iterable as _Iterable
-from typing import Iterator as _Iterator
 from typing import NamedTuple as _NamedTuple
-from typing import Optional as _Optional
 
 # internal
 from vcorelib.target import LITERAL_MATCH as _LITERAL_MATCH
@@ -19,7 +18,7 @@ class TargetResolution(_NamedTuple):
     """A return type for the target resolver."""
 
     result: TargetMatch
-    data: _Optional[_Any] = None
+    data: _Any | None = None
 
     def __bool__(self) -> bool:
         """Return whether or not this target resolution is a match."""

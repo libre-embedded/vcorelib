@@ -2,6 +2,7 @@
 A module implementing markdown-specific interfaces.
 """
 
+from collections.abc import Iterator
 from contextlib import suppress
 
 # built-in
@@ -10,7 +11,6 @@ from functools import cache
 from json import dumps
 from os import linesep
 from pathlib import Path
-from typing import Iterator, Optional
 
 # internal
 from vcorelib import DEFAULT_ENCODING, PKG_NAME
@@ -88,14 +88,14 @@ class MarkdownMixin:
     @classmethod
     def class_markdown(
         cls, _visited: set[str] = None, parts: list[str] = None, **kwargs
-    ) -> Optional[str]:
+    ) -> str | None:
         """Attempt to get markdown for this class."""
 
         result = None
 
         compiled = (linesep + linesep).join(
             (parts or [])
-            + list(x.rstrip() for x in cls.class_markdown_parts(**kwargs))
+            + [x.rstrip() for x in cls.class_markdown_parts(**kwargs)]
         )
         if compiled:
             result = compiled
