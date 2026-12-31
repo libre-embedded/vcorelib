@@ -1,7 +1,7 @@
 # =====================================
 # generator=datazen
 # version=3.2.4
-# hash=e75bd2b53d6dd5d32968f1233ae9c7fa
+# hash=25a020fab64f86c151d77b25039dbeea
 # =====================================
 
 """
@@ -11,7 +11,7 @@ vcorelib - Package definition for distribution.
 # third-party
 try:
     from setuptools_wrapper.setup import setup
-except (ImportError, ModuleNotFoundError):
+except ImportError, ModuleNotFoundError:
     from vcorelib_bootstrap.setup import setup  # type: ignore
 
 # internal
