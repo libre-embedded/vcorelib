@@ -2,7 +2,7 @@
     =====================================
     generator=datazen
     version=3.2.4
-    hash=7c498f7f9cd19936c65d616ec86351b1
+    hash=1210fe2fe0d4f4c30b7a99928cc90c6b
     =====================================
 -->
 
@@ -24,7 +24,6 @@ Consider [sponsoring development](https://github.com/sponsors/libre-embedded).
 
 This package is tested with the following Python minor versions:
 
-* [`python3.14`](https://docs.python.org/3.14/)
 * [`python3.15`](https://docs.python.org/3.15/)
 
 ## Platform Support

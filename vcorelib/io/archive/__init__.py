@@ -24,7 +24,7 @@ def is_within_directory(directory: _Pathlike, target: _Pathlike) -> bool:
 
     directory = str(_normalize(directory).resolve())
     return (
-        _path.commonprefix([directory, str(_normalize(target).resolve())])
+        _path.commonpath([directory, str(_normalize(target).resolve())])
         == directory
     )
 

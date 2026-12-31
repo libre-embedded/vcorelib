@@ -26,7 +26,7 @@ def invoke_script(script: _Pathlike, method: str, *args, **kwargs) -> _Any:
         _path.append(parent)
 
     loader = importlib.machinery.SourceFileLoader("script", str(path))
-    spec = importlib.util.spec_from_loader("script", loader)
+    spec = importlib.util.spec_from_loader("script", loader)  # type: ignore
     assert spec is not None
     script_module = importlib.util.module_from_spec(spec)
     loader.exec_module(script_module)
