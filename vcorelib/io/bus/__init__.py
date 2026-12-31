@@ -4,8 +4,9 @@ A module implementing a message bus interface.
 
 # built-in
 import asyncio
+from collections.abc import Awaitable, Callable
 from logging import INFO
-from typing import Any, Awaitable, Callable
+from typing import Any
 
 # internal
 from vcorelib.dict import GenericStrDict

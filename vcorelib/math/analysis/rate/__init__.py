@@ -2,9 +2,10 @@
 A module for analyzing data rates in the time domain.
 """
 
+from collections.abc import Iterator as _Iterator
+
 # built-in
 from contextlib import contextmanager
-from typing import Iterator as _Iterator
 
 # internal
 from vcorelib.math.analysis.weighted import WeightedAverage as _WeightedAverage

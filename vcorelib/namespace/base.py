@@ -2,11 +2,11 @@
 A module implementing a base namespace interface.
 """
 
+from collections.abc import Iterator as _Iterator
+
 # built-in
 from contextlib import contextmanager as _contextmanager
 from re import compile as _compile
-from typing import Iterator as _Iterator
-from typing import Optional as _Optional
 
 DEFAULT_DELIM = "."
 CPP_DELIM = "::"
@@ -19,20 +19,20 @@ class Namespace:
         self,
         *names: str,
         delim: str = DEFAULT_DELIM,
-        parent: "Namespace" = None,
+        parent: Namespace = None,
     ) -> None:
         """Initialize this namespace."""
 
         self.stack: list[str] = [*names]
         self.names: set[str] = set()
         self.delim = delim
-        self.parent: _Optional["Namespace"] = parent
+        self.parent: Namespace | None = parent
 
         # Use this attribute from preventing this namespace from colliding with
         # its parent namespace.
         self.root_size = len(self.stack)
 
-    def child(self, *names: str) -> "Namespace":
+    def child(self, *names: str) -> Namespace:
         """Create a child namespace from this one."""
         return Namespace(*self.stack, *names, delim=self.delim, parent=self)
 
@@ -58,7 +58,7 @@ class Namespace:
         """Get suggestions (based on data) sorted by length."""
         return sorted(set(self.suggestions(data, delta=delta)), key=len)
 
-    def suggest(self, data: str, delta: bool = True) -> _Optional[str]:
+    def suggest(self, data: str, delta: bool = True) -> str | None:
         """Find the shortest name suggestion."""
 
         if data in self.names:
@@ -84,10 +84,8 @@ class Namespace:
         curr_size = len(self.stack)
         if curr_size <= self.root_size:
             raise IndexError(
-                (
-                    f"Root namespace has {self.root_size} and this "
-                    f"namespace currently has {curr_size}!"
-                )
+                f"Root namespace has {self.root_size} and this "
+                f"namespace currently has {curr_size}!"
             )
 
         val = self.stack.pop()
@@ -137,10 +135,10 @@ class Namespace:
         return result
 
     @property
-    def parents(self) -> _Iterator["Namespace"]:
+    def parents(self) -> _Iterator[Namespace]:
         """Iterate over parents."""
 
-        curr: _Optional["Namespace"] = self
+        curr: Namespace | None = self
         while curr is not None:
             if curr.parent is not None:
                 yield curr.parent

@@ -5,11 +5,11 @@ constraints and assumptions.
 
 # built-in
 from collections import UserDict
+from collections.abc import MutableMapping as _MutableMapping
 from logging import DEBUG as _DEBUG
 from logging import Logger
 from pathlib import Path
 from shutil import rmtree
-from typing import MutableMapping as _MutableMapping
 
 # third-party
 from vcorelib.dict import merge

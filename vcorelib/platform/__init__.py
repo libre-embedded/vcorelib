@@ -2,9 +2,10 @@
 A module implementing utilities for performing tasks on differing platforms.
 """
 
+from collections.abc import Iterable as _Iterable
+
 # built-in
 from platform import system as _system
-from typing import Iterable as _Iterable
 
 
 def is_windows() -> bool:

@@ -3,6 +3,7 @@ Math utilities involving units of time and other conversions.
 """
 
 # built-in
+from collections.abc import Iterator as _Iterator
 from contextlib import contextmanager
 from io import StringIO
 from logging import INFO as _INFO
@@ -11,8 +12,6 @@ from logging import LoggerAdapter as _LoggerAdapter
 from math import floor as _floor
 from time import perf_counter_ns as _perf_counter_ns
 from typing import Any as _Any
-from typing import Iterator as _Iterator
-from typing import Union as _Union
 
 # internal
 from vcorelib.math.constants import to_nanos
@@ -129,7 +128,7 @@ def byte_count_str(byte_count: int) -> str:
     return nano_str(byte_count, False, 99, _KIBI_UNITS, True) + "B"
 
 
-LoggerType = _Union[_Logger, _LoggerAdapter[_Any]]
+LoggerType = _Logger | _LoggerAdapter[_Any]
 
 
 class Timer:

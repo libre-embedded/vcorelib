@@ -5,7 +5,6 @@ A module for interacting with JSON schemas.
 # built-in
 from logging import getLogger as _getLogger
 from typing import Any as _Any
-from typing import Type as _Type
 
 # third-party
 from fastjsonschema import JsonSchemaException as _JsonSchemaException
@@ -58,6 +57,6 @@ class JsonSchemaMap(_SchemaMap):
     """A class for managing multiple schema objects."""
 
     @classmethod
-    def kind(cls) -> _Type[JsonSchema]:
+    def kind(cls) -> type[JsonSchema]:
         """Implement this to determine the concrete schema type."""
         return JsonSchema

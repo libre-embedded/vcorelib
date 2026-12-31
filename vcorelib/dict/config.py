@@ -4,8 +4,8 @@ A module for implementing a configuration data manager with a dictionary.
 
 # built-in
 from collections import UserDict as _UserDict
+from collections.abc import MutableMapping as _MutableMapping
 from typing import Any as _Any
-from typing import MutableMapping as _MutableMapping
 
 # internal
 from vcorelib.dict import GenericDict as _GenericDict
@@ -44,13 +44,13 @@ class Config(
         _merge(self.data, other, *args, **kwargs)
 
     @staticmethod
-    def from_file(pathlike: _Pathlike, *args, **kwargs) -> "Config":
+    def from_file(pathlike: _Pathlike, *args, **kwargs) -> Config:
         """Load a configuration from a file on disk."""
         _set_if_not(kwargs, "require_success", True)
         return Config(_ARBITER.decode(pathlike, *args, **kwargs).data)
 
     @staticmethod
-    def from_directory(pathlike: _Pathlike, *args, **kwargs) -> "Config":
+    def from_directory(pathlike: _Pathlike, *args, **kwargs) -> Config:
         """Load a configuration from a directory on disk."""
         _set_if_not(kwargs, "require_success", True)
         return Config(
@@ -58,7 +58,7 @@ class Config(
         )
 
     @staticmethod
-    def from_path(pathlike: _Pathlike, *args, **kwargs) -> "Config":
+    def from_path(pathlike: _Pathlike, *args, **kwargs) -> Config:
         """Load a configuration from an arbitrary path."""
 
         path = _normalize(pathlike)

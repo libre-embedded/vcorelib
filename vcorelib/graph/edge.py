@@ -4,7 +4,6 @@ A module for defining and working with graph edges.
 
 # built-in
 from typing import NamedTuple
-from typing import Optional as _Optional
 from typing import TextIO as _TextIO
 
 # internal
@@ -37,9 +36,9 @@ class GraphEdge(NamedTuple):
 
     src: str
     dst: str
-    src_port: _Optional[_Port] = None
-    dst_port: _Optional[_Port] = None
-    attrs: _Optional[AttributeMap] = None
+    src_port: _Port | None = None
+    dst_port: _Port | None = None
+    attrs: AttributeMap | None = None
 
     def __eq__(self, other) -> bool:
         """Determine if this edge is equivalent to another."""

@@ -8,9 +8,9 @@ from vcorelib.math.analysis.buffer import DEFAULT_DEPTH, FloatBuffer
 from vcorelib.math.analysis.weighted import WeightedAverage
 
 __all__ = [
+    "DEFAULT_DEPTH",
+    "FloatBuffer",
     "MovingAverage",
     "MovingSum",
     "WeightedAverage",
-    "DEFAULT_DEPTH",
-    "FloatBuffer",
 ]

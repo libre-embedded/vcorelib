@@ -6,10 +6,8 @@ A module implementing common pathing utilities.
 from contextlib import suppress as _suppress
 from os import stat_result as _stat_result
 from pathlib import Path as _Path
-from typing import Optional as _Optional
-from typing import Union as _Union
 
-Pathlike = _Union[_Path, str, None]
+Pathlike = _Path | str | None
 
 
 def normalize(
@@ -49,7 +47,7 @@ def set_exec_flags(path: Pathlike) -> None:
     path.chmod(mode | ((mode & 0o444) >> 2))
 
 
-def stats(path: Pathlike) -> _Optional[_stat_result]:
+def stats(path: Pathlike) -> _stat_result | None:
     """Get stats for a file on disk if it exists."""
 
     result = None

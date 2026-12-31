@@ -6,10 +6,10 @@ A simple task management interface.
 from asyncio import gather
 from asyncio import new_event_loop as _new_event_loop
 from collections import defaultdict
+from collections.abc import Callable as _Callable
+from collections.abc import Coroutine as _Coroutine
+from collections.abc import Iterable as _Iterable
 from typing import Any as _Any
-from typing import Callable as _Callable
-from typing import Coroutine as _Coroutine
-from typing import Iterable as _Iterable
 from typing import cast
 
 # internal

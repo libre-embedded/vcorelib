@@ -5,11 +5,10 @@ exported as dictionaries.
 
 # built-in
 import abc as _abc
+from collections.abc import Iterator as _Iterator
 from contextlib import contextmanager as _contextmanager
 from typing import Any as _Any
-from typing import Iterator as _Iterator
-from typing import Optional as _Optional
-from typing import Type as _Type
+from typing import Self
 from typing import TypeVar as _TypeVar
 
 # internal
@@ -28,7 +27,7 @@ class JsonCodec(_abc.ABC, SchemaMixin):
     """A simple JSON codec interface."""
 
     @classmethod
-    def normalize(cls: _Type[T], data: _JsonObject | T) -> T:
+    def normalize(cls, data: _JsonObject | Self) -> Self:
         """Ensure that some object is an instance of this class."""
 
         if not isinstance(data, cls):
@@ -38,7 +37,7 @@ class JsonCodec(_abc.ABC, SchemaMixin):
     @classmethod
     @_abc.abstractmethod
     def create(
-        cls: _Type[T],
+        cls: type[T],
         data: _JsonObject = None,
         schemas: _SchemaMap = None,
         dest_attr: str = "data",
@@ -46,7 +45,7 @@ class JsonCodec(_abc.ABC, SchemaMixin):
     ) -> T:
         """A factory method to create an instance."""
 
-    def __copy__(self: T) -> T:
+    def __copy__(self) -> Self:
         """Create another instance based on this instance's data."""
         return self.__class__.create(self.asdict())
 
@@ -81,7 +80,7 @@ class JsonCodec(_abc.ABC, SchemaMixin):
 
     @classmethod
     def decode(
-        cls: _Type[T],
+        cls,
         pathlike: _Pathlike,
         arbiter: _DataArbiter = _ARBITER,
         schemas: _SchemaMap = None,
@@ -90,7 +89,7 @@ class JsonCodec(_abc.ABC, SchemaMixin):
         require_success: bool = True,
         default_data: _JsonObject = None,
         **kwargs,
-    ) -> T:
+    ) -> Self:
         """Decode an object instance from data loaded from a file."""
 
         decoded = arbiter.decode(
@@ -107,13 +106,13 @@ class JsonCodec(_abc.ABC, SchemaMixin):
     @classmethod
     @_contextmanager
     def file_cache(
-        cls: _Type[T],
+        cls,
         pathlike: _Pathlike,
         arbiter: _DataArbiter = _ARBITER,
         encode_kwargs: dict[str, _Any] = None,
         require_success: bool = False,
         **kwargs,
-    ) -> _Iterator[T]:
+    ) -> _Iterator[Self]:
         """Manage an instance of this class as a disk-backed file."""
 
         inst = cls.decode(
@@ -139,7 +138,7 @@ class DictCodec(JsonCodec):
     disk and encoded back to disk.
     """
 
-    default_schemas: _Optional[_SchemaMap] = None
+    default_schemas: _SchemaMap | None = None
 
     def __init__(
         self,
@@ -174,12 +173,12 @@ class DictCodec(JsonCodec):
 
     @classmethod
     def create(
-        cls: _Type[V],
+        cls,
         data: _JsonObject = None,
         schemas: _SchemaMap = None,
         dest_attr: str = "data",
         verify: bool = True,
-    ) -> V:
+    ) -> Self:
         """A factory method to create an instance."""
         return cls(data, schemas=schemas, dest_attr=dest_attr, verify=verify)
 

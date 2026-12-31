@@ -10,7 +10,6 @@ from enum import auto as _auto
 from os import stat_result as _stat_result
 from pathlib import Path as _Path
 from typing import NamedTuple
-from typing import Optional as _Optional
 from typing import cast as _cast
 
 # internal
@@ -51,12 +50,12 @@ class FileInfo(NamedTuple):
         """Get a hash for this file info based on the file name."""
         return hash(str(self.path.resolve()))
 
-    def same(self, other: "FileInfo") -> bool:
+    def same(self, other: FileInfo) -> bool:
         """Check if two file info contents match."""
         return other.size == self.size and other.md5_hex == self.md5_hex
 
     @staticmethod
-    def from_file(path: _Pathlike, stats: _stat_result = None) -> "FileInfo":
+    def from_file(path: _Pathlike, stats: _stat_result = None) -> FileInfo:
         """Create file info from a file."""
 
         path = _normalize(path).resolve()
@@ -68,7 +67,7 @@ class FileInfo(NamedTuple):
 
     def poll(
         self, check_contents: bool = True
-    ) -> tuple[_Optional[FileChangeEvent], _Optional["FileInfo"]]:
+    ) -> tuple[FileChangeEvent | None, FileInfo | None]:
         """Determine if this file is in a new state or not."""
 
         if not self.path.is_file():
@@ -113,7 +112,7 @@ class FileInfo(NamedTuple):
     @staticmethod
     def from_json(
         data: _JsonObject, force: bool = False
-    ) -> dict[_Path, "FileInfo"]:
+    ) -> dict[_Path, FileInfo]:
         """Create file info from JSON data."""
 
         result = {}

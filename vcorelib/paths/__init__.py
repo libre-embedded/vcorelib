@@ -3,8 +3,7 @@ Common path manipulation utilities.
 """
 
 # built-in
-from typing import Iterable as _Iterable
-from typing import Optional as _Optional
+from collections.abc import Iterable as _Iterable
 
 # internal
 from vcorelib.paths.base import (
@@ -30,31 +29,31 @@ from vcorelib.paths.hashing import (
 )
 
 __all__ = [
-    "Pathlike",
-    "normalize",
-    "stats",
-    "modified_ns",
-    "modified_after",
-    "get_file_name",
-    "get_file_ext",
     "DEFAULT_HASH",
+    "Pathlike",
     "bytes_hash_hex",
-    "str_hash_hex",
-    "file_hash_hex",
     "bytes_md5_hex",
-    "str_md5_hex",
-    "file_md5_hex",
-    "set_exec_flags",
-    "rel",
-    "find_file",
-    "resource",
     "create_hex_digest",
-    "validate_hex_digest",
+    "file_hash_hex",
+    "file_md5_hex",
+    "find_file",
+    "get_file_ext",
+    "get_file_name",
+    "modified_after",
+    "modified_ns",
+    "normalize",
     "prune_empty_directories",
+    "rel",
+    "resource",
+    "set_exec_flags",
+    "stats",
+    "str_hash_hex",
+    "str_md5_hex",
+    "validate_hex_digest",
 ]
 
 
-def modified_ns(path: Pathlike) -> _Optional[int]:
+def modified_ns(path: Pathlike) -> int | None:
     """Get the last-modified time from a path if the data can be obtained."""
 
     result = None

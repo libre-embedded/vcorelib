@@ -8,7 +8,6 @@ from enum import auto as _auto
 # built-in
 from itertools import zip_longest as _zip_longest
 from typing import NamedTuple
-from typing import Optional as _Optional
 from typing import TextIO as _TextIO
 
 
@@ -39,10 +38,10 @@ class Port(NamedTuple):
 
     label: str
     kind: PortType = PortType.INOUT
-    alias: _Optional[str] = None
+    alias: str | None = None
     allocated: bool = False
 
-    def allocate(self) -> "Port":
+    def allocate(self) -> Port:
         """Allocate this port."""
 
         assert not self.allocated, f"Port '{self}' is already allocated!"

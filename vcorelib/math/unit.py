@@ -2,8 +2,10 @@
 A module for working with units.
 """
 
+from collections.abc import Sequence
+
 # built-in
-from typing import NamedTuple, Sequence
+from typing import NamedTuple
 
 
 class UnitSystem(NamedTuple):

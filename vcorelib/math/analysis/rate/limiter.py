@@ -3,7 +3,7 @@ A module for simplifying limiting the rate of a function call or hot loop.
 """
 
 # built-in
-from typing import Callable as _Callable
+from collections.abc import Callable as _Callable
 
 # internal
 from vcorelib.math.analysis.rate import RateTracker as _RateTracker
@@ -23,7 +23,7 @@ class RateLimiter:
         self._skips: int = 0
 
     @staticmethod
-    def from_s(period_s: float, **kwargs) -> "RateLimiter":
+    def from_s(period_s: float, **kwargs) -> RateLimiter:
         """Create a rate limiter from seconds."""
         return RateLimiter(to_nanos(period_s), **kwargs)
 

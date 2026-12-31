@@ -3,10 +3,11 @@ Utilities for working with environment-variable data contained inside various
 data structures.
 """
 
+from collections.abc import Mapping as _Mapping
+
 # built-in
 from os import environ as _environ
 from typing import Any as _Any
-from typing import Mapping as _Mapping
 
 # internal
 from vcorelib.dict import GenericDict as _GenericDict
@@ -26,7 +27,7 @@ def str_resolve_env_var(data: str, env: _Mapping[str, _Any] = None) -> str:
     temp = data.strip()
     if temp.startswith("$"):
         key = temp[1:]
-        if key in env and env[key]:
+        if env.get(key):
             data = env[key]
 
     return data

@@ -2,9 +2,10 @@
 A data-arbiter extension for working with directories.
 """
 
+from collections.abc import Callable as _Callable
+
 # built-in
 from pathlib import Path
-from typing import Callable as _Callable
 from typing import cast as _cast
 
 # internal

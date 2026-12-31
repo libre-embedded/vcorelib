@@ -186,9 +186,8 @@ def test_prune_empty_directories():
 def test_paths_in_dir():
     """Test that we can change directories as a context manager."""
 
-    with TemporaryDirectory() as tmpdir:
-        with in_dir(tmpdir, makedirs=True):
-            assert Path.cwd().samefile(Path(tmpdir))
+    with TemporaryDirectory() as tmpdir, in_dir(tmpdir, makedirs=True):
+        assert Path.cwd().samefile(Path(tmpdir))
 
 
 def test_paths_tempfile():

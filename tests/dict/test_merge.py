@@ -4,7 +4,6 @@ vcorelib - Test the 'dict' module.
 
 # internal
 from copy import deepcopy
-from typing import List
 
 # module under test
 from vcorelib.dict import (
@@ -38,7 +37,7 @@ def test_merge_basic():
 
     starter = {"a": {"b": [1]}, "b": 1}
 
-    def get_test_dict() -> List[dict]:
+    def get_test_dict() -> list[dict]:
         """Get a list of dictionaries to merge."""
 
         return [

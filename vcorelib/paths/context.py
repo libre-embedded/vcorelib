@@ -2,6 +2,9 @@
 A module for context managers related to file-system paths.
 """
 
+from collections.abc import Callable as _Callable
+from collections.abc import Iterator as _Iterator
+
 # built-in
 from contextlib import ExitStack, contextmanager, suppress
 from io import StringIO as _StringIO
@@ -9,8 +12,6 @@ from os import chdir as _chdir
 from os import makedirs as _makedirs
 from pathlib import Path as _Path
 from tempfile import NamedTemporaryFile as _NamedTemporaryFile
-from typing import Callable as _Callable
-from typing import Iterator as _Iterator
 from typing import TextIO as _TextIO
 
 # internal

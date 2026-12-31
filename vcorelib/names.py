@@ -2,10 +2,11 @@
 Common name manipulations.
 """
 
+from collections.abc import Iterable, Iterator
+
 # built-in
 import re as _re
 from typing import Any as _Any
-from typing import Iterable, Iterator
 
 
 def obj_class_to_snake(class_obj: _Any) -> str:
@@ -31,9 +32,10 @@ def name_search(
 
     compiled = _re.compile(pattern)
     for name in names:
-        if compiled.search(name) is not None:
-            if not exact or name == pattern:
-                yield name
+        if compiled.search(name) is not None and (
+            not exact or name == pattern
+        ):
+            yield name
 
 
 def import_str_and_item(module_path: str) -> tuple[str, str]:

@@ -44,9 +44,7 @@ def test_namespace_basic():
     inst.push_name("a")
     assert inst.pop_name("a") == "a"
 
-    assert sorted(
-        list(inst.namespace_search("a", "b", "c", pattern="d"))
-    ) == sorted(
+    assert sorted(inst.namespace_search("a", "b", "c", pattern="d")) == sorted(
         [
             "a.b.c.d",
             "a.b.c.d.e",
@@ -87,8 +85,8 @@ def test_namespace_search():
     for item in sample:
         names.namespace(name=item)
 
-    assert sorted(list(names.search())) == sample
-    assert sorted(list(names.search(pattern="name"))) == sample
+    assert sorted(names.search()) == sample
+    assert sorted(names.search(pattern="name")) == sample
     assert list(names.search(pattern="_a")) == ["name_a"]
 
     # Add names to a sepecific namespace.
@@ -96,13 +94,13 @@ def test_namespace_search():
         for item in sample:
             names.namespace(name=item)
 
-    assert sorted(list(names.search(pattern="test"))) == [
+    assert sorted(names.search(pattern="test")) == [
         "test.name_a",
         "test.name_b",
         "test.name_c",
     ]
 
-    assert sorted(list(names.search("test", pattern="name"))) == [
+    assert sorted(names.search("test", pattern="name")) == [
         "test.name_a",
         "test.name_b",
         "test.name_c",

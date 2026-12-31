@@ -2,13 +2,14 @@
 Dictionary manipulation utilities.
 """
 
+from collections.abc import Iterator as _Iterator
+
 # built-in
 from contextlib import contextmanager as _contextmanager
 from enum import Enum as _Enum
 from enum import auto as _auto
 from logging import getLogger
 from typing import Any as _Any
-from typing import Iterator as _Iterator
 
 # internal
 from vcorelib.logging import LoggerType
@@ -104,7 +105,7 @@ def merge_recursive(
         if not isinstance(right_val, type(dict_a[key])):
             try:
                 right_val = type(dict_a[key])(right_val)
-            except (ValueError, TypeError):
+            except ValueError, TypeError:
                 pass
 
         # same leaf value

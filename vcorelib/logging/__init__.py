@@ -2,6 +2,8 @@
 Utilities for logging information.
 """
 
+from collections.abc import Iterator as _Iterator
+
 # built-in
 from contextlib import contextmanager
 from logging import Formatter, Logger, LoggerAdapter, LogRecord
@@ -9,7 +11,6 @@ from logging import INFO as _INFO
 from logging import getLogger as _GetLogger
 from logging.handlers import QueueHandler
 from queue import SimpleQueue
-from typing import Iterator as _Iterator
 
 # internal
 from vcorelib.logging.args import (
@@ -26,19 +27,19 @@ from vcorelib.math import RateLimiter
 from vcorelib.math.time import TIMER, LoggerType
 
 __all__ = [
-    "ListLogger",
-    "LoggerType",
-    "log_time",
-    "LoggerMixin",
-    "TIMER",
-    "LogRecordQueue",
-    "normalize",
     "DEFAULT_FORMAT",
     "DEFAULT_TIME_FORMAT",
-    "init_logging",
-    "logging_args",
+    "TIMER",
+    "ListLogger",
+    "LogRecordQueue",
+    "LoggerMixin",
+    "LoggerType",
     "forward_flags",
     "forward_logging_flags",
+    "init_logging",
+    "log_time",
+    "logging_args",
+    "normalize",
 ]
 
 LogRecordQueue = SimpleQueue[LogRecord]

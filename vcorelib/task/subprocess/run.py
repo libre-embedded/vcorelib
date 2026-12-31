@@ -5,9 +5,9 @@ A task definition for wrapping subprocess's 'run' method.
 # built-in
 from asyncio.subprocess import PIPE as _PIPE
 from asyncio.subprocess import Process as _Process
+from collections.abc import Iterable as _Iterable
 from pathlib import Path as _Path
 from sys import executable as _executable
-from typing import Iterable as _Iterable
 
 # internal
 from vcorelib.asyncio.cli import (
@@ -22,13 +22,13 @@ from vcorelib.task import Outbox, Task
 from vcorelib.task.manager import TaskManager
 
 __all__ = [
-    "is_windows",
-    "reconcile_platform",
-    "SubprocessLogMixin",
     "SubprocessExec",
     "SubprocessExecStreamed",
+    "SubprocessLogMixin",
     "SubprocessShell",
     "SubprocessShellStreamed",
+    "is_windows",
+    "reconcile_platform",
 ]
 
 

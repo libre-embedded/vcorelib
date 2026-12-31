@@ -4,7 +4,6 @@ A module for working with various schema enforcement implementations.
 
 # built-in
 from typing import Any as _Any
-from typing import Type as _Type
 
 # third-party
 from cerberus import Validator as _Validator
@@ -29,10 +28,8 @@ class CerberusSchema(_Schema):
 
         # Normalize the data first.
         data = self.validator.normalized(data)
-        if data is not None:
-            # Run validation rules.
-            if self.validator.validate(data, normalize=False):
-                return data
+        if data is not None and self.validator.validate(data, normalize=False):
+            return data
 
         # Raise error(s).
         raise SchemaValidationError(self.validator.errors)
@@ -42,6 +39,6 @@ class CerberusSchemaMap(_SchemaMap):
     """A class for managing multiple schema objects."""
 
     @classmethod
-    def kind(cls) -> _Type[CerberusSchema]:
+    def kind(cls) -> type[CerberusSchema]:
         """Implement this to determine the concrete schema type."""
         return CerberusSchema

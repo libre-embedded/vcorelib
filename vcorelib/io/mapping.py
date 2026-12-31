@@ -4,8 +4,8 @@ A module mapping file extensions to encoders and decoders.
 
 # built-in
 from enum import Enum
+from types import MappingProxyType
 from typing import NamedTuple
-from typing import Optional as _Optional
 
 # internal
 from vcorelib.io.decode import (
@@ -47,15 +47,17 @@ class DataMapping:
     that most-likely indicate the desire for that kind of format.
     """
 
-    mapping = {
-        FileExtension.INI: DataType.INI,
-        FileExtension.JSON: DataType.JSON,
-        FileExtension.YAML: DataType.YAML,
-        FileExtension.TOML: DataType.TOML,
-    }
+    mapping = MappingProxyType(
+        {
+            FileExtension.INI: DataType.INI,
+            FileExtension.JSON: DataType.JSON,
+            FileExtension.YAML: DataType.YAML,
+            FileExtension.TOML: DataType.TOML,
+        }
+    )
 
     @staticmethod
-    def from_ext(ext: FileExtension = None) -> _Optional["DataType"]:
+    def from_ext(ext: FileExtension = None) -> DataType | None:
         """Map a file extension to a data type."""
 
         if ext is None:
@@ -63,6 +65,6 @@ class DataMapping:
         return DataMapping.mapping.get(ext)
 
     @staticmethod
-    def from_ext_str(ext: str) -> _Optional["DataType"]:
+    def from_ext_str(ext: str) -> DataType | None:
         """Get a data type from a file-extension string."""
         return DataMapping.from_ext(FileExtension.from_ext(ext))

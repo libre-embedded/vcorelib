@@ -62,8 +62,7 @@ def validate_hex_digest(
                 parts = line.split()
 
                 # Ignore leading '*' if present.
-                if parts[1].startswith("*"):
-                    parts[1] = parts[1][1:]
+                parts[1] = parts[1].removeprefix("*")
 
                 item = _Path(parts[1])
 

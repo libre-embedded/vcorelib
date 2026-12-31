@@ -2,13 +2,15 @@
 A module implementing an interface for writing to variably indented files.
 """
 
+from collections.abc import Callable, Iterator
+
 # built-in
 from contextlib import ExitStack, contextmanager
 from enum import Enum, auto
 from io import StringIO
 import os
 from pathlib import Path
-from typing import Callable, Iterator, Optional, TextIO
+from typing import TextIO
 
 # third-party
 import markdown
@@ -42,7 +44,7 @@ class CommentStyle(Enum):
         return f"# {data}"
 
 
-LineWithComment = tuple[str, Optional[str]]
+LineWithComment = tuple[str, str | None]
 LinesWithComments = list[LineWithComment]
 
 MARKDOWN_EXTENSIONS = ["extra"]
@@ -98,15 +100,14 @@ class IndentedFileWriter:
     @contextmanager
     def ends(self, prefix: str = "", suffix: str = "") -> Iterator[None]:
         """Adds a temporary prefix and suffix to lines."""
-        with self.prefix(prefix):
-            with self.suffix(suffix):
-                yield
+        with self.prefix(prefix), self.suffix(suffix):
+            yield
 
     @staticmethod
     @contextmanager
     def from_path(
         path: Path, space: str = " ", per_indent: int = 1, **kwargs
-    ) -> Iterator["IndentedFileWriter"]:
+    ) -> Iterator[IndentedFileWriter]:
         """Create an instance from a path as a managed context."""
 
         with path.open("w", encoding=DEFAULT_ENCODING) as stream:
@@ -122,7 +123,7 @@ class IndentedFileWriter:
         per_indent: int = 1,
         preprocessor: TextPreprocessor = None,
         **kwargs,
-    ) -> Iterator["IndentedFileWriter"]:
+    ) -> Iterator[IndentedFileWriter]:
         """Create an instance from a path as a managed context."""
 
         with text_stream_if_different(
@@ -136,7 +137,7 @@ class IndentedFileWriter:
     @contextmanager
     def string(
         space: str = " ", per_indent: int = 1
-    ) -> Iterator["IndentedFileWriter"]:
+    ) -> Iterator[IndentedFileWriter]:
         """Create an instance for a string."""
 
         with StringIO() as stream:
@@ -148,7 +149,7 @@ class IndentedFileWriter:
     @contextmanager
     def temporary(
         space: str = " ", per_indent: int = 1, **kwargs
-    ) -> Iterator["IndentedFileWriter"]:
+    ) -> Iterator[IndentedFileWriter]:
         """Create an instance from a temporary file as a managed context."""
 
         with ExitStack() as stack:
@@ -303,9 +304,11 @@ class IndentedFileWriter:
     ) -> Iterator[None]:
         """A helper for writing javadoc-style comments."""
 
-        with self.scope(opener=opener, closer=closer, indent=0):
-            with self.prefix(prefix):
-                yield
+        with (
+            self.scope(opener=opener, closer=closer, indent=0),
+            self.prefix(prefix),
+        ):
+            yield
 
     @contextmanager
     def trailing_comment_lines(

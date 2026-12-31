@@ -2,10 +2,11 @@
 A module implementing a simple time-keeper interface.
 """
 
+from collections.abc import Callable, Iterator
+
 # built-in
 from contextlib import contextmanager
 from time import time_ns as _time_ns
-from typing import Callable, Iterator
 
 # internal
 from vcorelib.math.constants import to_nanos

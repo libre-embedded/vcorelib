@@ -6,7 +6,6 @@ A module exposing data-file encoders and decoders.
 from io import StringIO
 import logging
 from pathlib import Path
-from typing import Optional as _Optional
 
 # third-party
 import aiofiles
@@ -26,6 +25,8 @@ from vcorelib.logging import LoggerType
 from vcorelib.paths import Pathlike as _Pathlike
 from vcorelib.paths import find_file, get_file_ext, normalize
 
+LOG = logging.getLogger(__name__)
+
 
 class DataArbiterBase:
     """
@@ -34,14 +35,14 @@ class DataArbiterBase:
 
     def __init__(
         self,
-        logger: LoggerType = logging.getLogger(__name__),
+        logger: LoggerType = LOG,
         encoding: str = _DEFAULT_ENCODING,
     ) -> None:
         """Initialize a new data arbiter."""
         self.logger = logger
         self.encoding = encoding
 
-    def _decoder(self, ext: str) -> _Optional[_DataDecoder]:
+    def _decoder(self, ext: str) -> _DataDecoder | None:
         """Look up a decoding routine from a file extension."""
 
         result = None
@@ -387,7 +388,7 @@ class DataArbiterBase:
                 **kwargs,
             )
 
-    def _encoder(self, ext: str) -> _Optional[_DataEncoder]:
+    def _encoder(self, ext: str) -> _DataEncoder | None:
         """Look up an encoding routine from a file extension."""
 
         result = None

@@ -2,11 +2,11 @@
 A module implementing interfaces for finding files.
 """
 
+from collections.abc import Callable as _Callable
+from collections.abc import Iterable as _Iterable
+
 # built-in
 from pathlib import Path as _Path
-from typing import Callable as _Callable
-from typing import Iterable as _Iterable
-from typing import Optional as _Optional
 from urllib.parse import ParseResult as _ParseResult
 from urllib.parse import urlparse as _urlparse
 
@@ -37,7 +37,11 @@ def _populate_package_search_paths(
             try:
                 checked.append(pkg)
                 to_check.append(
-                    _importlib_resources.files(pkg).joinpath(package_subdir)
+                    str(
+                        _importlib_resources.files(pkg).joinpath(
+                            package_subdir
+                        )
+                    )
                 )
             except ModuleNotFoundError:
                 if logger is not None:
@@ -83,15 +87,13 @@ def _construct_search_path(
     return to_check
 
 
-FileFinder = _Callable[
-    [_ParseResult, str, _Optional[LoggerType]], _Optional[_Path]
-]
+FileFinder = _Callable[[_ParseResult, str, LoggerType | None], _Path | None]
 FINDERS: dict[str, FileFinder] = {}
 
 
 def find_package_file(
-    parsed: _ParseResult, package_subdir: str, logger: _Optional[LoggerType]
-) -> _Optional[_Path]:
+    parsed: _ParseResult, package_subdir: str, logger: LoggerType | None
+) -> _Path | None:
     """Find a file from a package."""
 
     return find_file(
@@ -122,7 +124,7 @@ def find_file(
     package_subdir: str = "data",
     logger: LoggerType = None,
     strict: bool = False,
-) -> _Optional[_Path]:
+) -> _Path | None:
     """Combines a few simple strategies to locate a file on disk."""
 
     # Attempt to handle a URI first.
