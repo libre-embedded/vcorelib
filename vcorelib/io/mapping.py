@@ -4,7 +4,6 @@ A module mapping file extensions to encoders and decoders.
 
 # built-in
 from enum import Enum
-from types import MappingProxyType
 from typing import NamedTuple
 
 # internal
@@ -47,7 +46,7 @@ class DataMapping:
     that most-likely indicate the desire for that kind of format.
     """
 
-    mapping = MappingProxyType(
+    mapping = frozendict(
         {
             FileExtension.INI: DataType.INI,
             FileExtension.JSON: DataType.JSON,

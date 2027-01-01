@@ -2,11 +2,11 @@
     =====================================
     generator=datazen
     version=3.2.4
-    hash=44e5748e76747c8035370ce087e1d807
+    hash=b59ba921f94f16e28cfe439917abf05a
     =====================================
 -->
 
-# vcorelib ([3.7.1](https://pypi.org/project/vcorelib/))
+# vcorelib ([3.7.2](https://pypi.org/project/vcorelib/))
 
 [![python](https://img.shields.io/pypi/pyversions/vcorelib.svg)](https://pypi.org/project/vcorelib/)
 ![Build Status](https://github.com/libre-embedded/vcorelib/workflows/Python%20Package/badge.svg)
