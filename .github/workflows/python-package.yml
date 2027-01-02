@@ -42,7 +42,7 @@ jobs:
 
       - run: mk python-sa-types
 
-      - run: mk docs version=3.7.2
+      - run: mk docs version=3.7.3
         if: |
           matrix.python-version == '3.15'
           && matrix.system == 'ubuntu-latest'
@@ -74,7 +74,7 @@ jobs:
 
       - run: |
           mk python-release owner=libre-embedded \
-                            repo=vcorelib version=3.7.2
+                            repo=vcorelib version=3.7.3
         if: |
           matrix.python-version == '3.15'
           && matrix.system == 'ubuntu-latest'

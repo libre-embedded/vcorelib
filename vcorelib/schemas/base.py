@@ -95,7 +95,6 @@ class SchemaMap(
     ) -> _Iterator[tuple[str, Schema]]:
         """Load schemas from package data."""
 
-        print(path)
         path = _resource(path, package=package, package_subdir=package_subdir)
         assert (
             path is not None and path.is_dir()

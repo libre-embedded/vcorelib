@@ -2,17 +2,16 @@
     =====================================
     generator=datazen
     version=3.2.4
-    hash=b59ba921f94f16e28cfe439917abf05a
+    hash=3d49e0e3885ee3d838c2879f870c65bb
     =====================================
 -->
 
-# vcorelib ([3.7.2](https://pypi.org/project/vcorelib/))
+# vcorelib ([3.7.3](https://pypi.org/project/vcorelib/))
 
 [![python](https://img.shields.io/pypi/pyversions/vcorelib.svg)](https://pypi.org/project/vcorelib/)
 ![Build Status](https://github.com/libre-embedded/vcorelib/workflows/Python%20Package/badge.svg)
 [![codecov](https://codecov.io/gh/libre-embedded/vcorelib/branch/master/graphs/badge.svg?branch=master)](https://codecov.io/github/libre-embedded/vcorelib)
 ![PyPI - Status](https://img.shields.io/pypi/status/vcorelib)
-![Dependents (via libraries.io)](https://img.shields.io/librariesio/dependents/pypi/vcorelib)
 
 *A collection of core Python utilities.*
 

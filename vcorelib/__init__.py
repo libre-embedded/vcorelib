@@ -1,7 +1,7 @@
 # =====================================
 # generator=datazen
 # version=3.2.4
-# hash=66fa8421cea0262f042fa73ecc08e21c
+# hash=41bed77bf44c267412d7ad12b28c4a4c
 # =====================================
 
 """
@@ -10,7 +10,7 @@ Useful defaults and other package metadata.
 
 DESCRIPTION = "A collection of core Python utilities."
 PKG_NAME = "vcorelib"
-VERSION = "3.7.2"
+VERSION = "3.7.3"
 
 # vcorelib-specific content.
 DEFAULT_INDENT = 2
